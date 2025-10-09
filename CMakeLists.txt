@@ -5,6 +5,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(TFLM_PLATFORM_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 
+option(TFLITE_USE_STATIC_MEMORY "Use static memory allocation" OFF)
+
 # signal 
 # - micro
 # - micro/kernels
@@ -129,7 +131,10 @@ file(GLOB_RECURSE TFLM_PLATFORM_SRC
 )
 
 add_library(tflm-platform STATIC ${TFLM_PLATFORM_SRC})
-target_compile_definitions(tflm-platform PRIVATE -DTF_LITE_STATIC_MEMORY)
+
+if(TFLITE_USE_STATIC_MEMORY)
+    target_compile_definitions(tflm-platform PRIVATE -DTF_LITE_STATIC_MEMORY)
+endif(TFLITE_USE_STATIC_MEMORY)
 
 # examples
 # - hello_world
